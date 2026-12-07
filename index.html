@@ -149,28 +149,38 @@
 
   /* ----- la communauté et l'abonnement ----- */
   .offres { max-width: 35rem; margin: 4.75rem auto 0; padding: 0 0.875rem; display: grid; gap: 1.375rem; }
-  .skool { padding: 1.75rem 1.375rem 1.625rem; border-radius: 1rem; background: var(--velours); border: 1px solid rgba(242, 196, 109, .16); box-shadow: 0 1.875rem 3.75rem -2.25rem rgba(0, 0, 0, .9); display: flex; flex-direction: column; }
-  .skool h2 { font: italic 600 2rem/1.05 var(--affiche); }
-  .skool-texte { margin-top: 0.625rem; font-size: .9375rem; line-height: 1.55; color: #ead6dc; }
-  .sk-chiffres { margin: 1.375rem 0; padding-top: 1.125rem; border-top: 1px solid rgba(242, 196, 109, .3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; font-size: .78rem; line-height: 1.3; color: #e0b8c2; }
-  .sk-chiffres b { display: block; margin-bottom: 0.4375rem; font: 800 1.5rem/1 var(--texte); letter-spacing: -.02em; color: var(--or); white-space: nowrap; }
+  .skool, .prix { position: relative; border-radius: 1.25rem; padding: 1.875rem 1.5rem 1.75rem; display: flex; flex-direction: column; box-shadow: 0 2rem 4rem -2.25rem rgba(0, 0, 0, .95); }
+  .skool { background: radial-gradient(120% 70% at 100% 0%, rgba(242, 196, 109, .12), transparent 60%), var(--velours); border: 1px solid rgba(242, 196, 109, .22); }
+  .prix { background: var(--ivoire); color: var(--encre); border: 1px solid #fff; }
+  .carte-etiquette { margin: 0 0 0.5rem; font-size: .8125rem; font-weight: 600; letter-spacing: .01em; }
+  .skool .carte-etiquette { color: var(--or); }
+  .prix .carte-etiquette { color: var(--rubis); }
+  .skool h2, .prix-nom { font: italic 650 2.1rem/1.05 var(--affiche); font-variation-settings: "opsz" 12; letter-spacing: .005em; }
+  .skool-texte { margin-top: 0.75rem; font-size: 1rem; line-height: 1.55; color: #ecd9df; text-wrap: pretty; }
+  .sk-liste, .prix ul { margin: 1.375rem 0 0; padding: 1.25rem 0 0; list-style: none; display: grid; gap: 0.8125rem; }
+  .sk-liste { border-top: 1px solid rgba(242, 196, 109, .22); }
+  .prix ul { border-top: 1px solid #e2d6ca; }
+  .sk-liste li, .prix li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; align-items: start; font-size: .9875rem; line-height: 1.45; }
+  .sk-liste li { color: #f3e6ea; }
+  .sk-liste svg, .prix li svg { width: 1.5rem; height: 1.5rem; padding: 0.3125rem; border-radius: 50%; margin-top: -1px; }
+  .sk-liste svg { color: var(--velours); background: var(--or); }
+  .prix li svg { color: #fff; background: var(--rubis); }
+  .sk-bas { margin-top: auto; padding-top: 1.5rem; }
+  .sk-chiffres { margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .sk-chiffres div { padding: 0.875rem 0.5rem 0.75rem; border-radius: 0.75rem; background: rgba(246, 238, 228, .06); border: 1px solid rgba(242, 196, 109, .14); text-align: center; font-size: .8125rem; line-height: 1.3; color: #e3c3cc; }
+  .sk-chiffres b { display: block; margin-bottom: 0.3125rem; font: 800 1.5rem/1 var(--texte); letter-spacing: -.02em; color: var(--or); white-space: nowrap; }
   .sk-note::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .14em; vertical-align: .02em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z' fill='%23f2c46d'/%3E%3C/svg%3E") no-repeat center / contain; }
-  .sk-bas { margin-top: auto; }
-  .contour { display: block; padding: 0.9375rem; border-radius: 62.4375rem; border: 1px solid var(--or); color: var(--or); text-align: center; font-weight: 700; font-size: .9375rem; text-decoration: none; transition: background .2s, color .2s; }
+  .contour { display: block; padding: 1.0625rem; border-radius: 62.4375rem; border: 1.5px solid var(--or); color: var(--or); text-align: center; font-weight: 700; font-size: 1rem; text-decoration: none; transition: background .2s, color .2s; }
   .contour:hover { background: var(--or); color: var(--velours); }
 
-  .prix { padding: 1.875rem 1.5rem 1.625rem; border-radius: 1rem; background: var(--ivoire); color: var(--encre); box-shadow: 0 1.875rem 3.75rem -2.25rem rgba(0, 0, 0, .9); }
-  .prix-nom { font-size: .8125rem; color: var(--encre-2); }
-  .prix-montant { margin-top: 0.25rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.625rem; }
+  .prix-promo { align-self: flex-start; margin-top: 1rem; padding: 0.3125rem 0.8125rem; border-radius: 62.4375rem; background: var(--rubis); color: #fff; font-weight: 700; font-size: .8125rem; }
+  .prix-promo[hidden] { display: none; }
+  .prix-montant { margin-top: 0.75rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.625rem; }
   .prix-montant b { font: 800 clamp(2.9rem, 13.5vw, 3.4rem)/1 var(--texte); letter-spacing: -.035em; white-space: nowrap; }
   .prix-montant span { font-size: .9375rem; color: var(--encre-2); }
   .prix-montant s { font: 700 1.25rem/1 var(--texte); color: var(--encre-2); text-decoration-thickness: 2px; }
-  .prix-promo { display: inline-block; margin-top: 0.625rem; padding: 0.25rem 0.75rem; border-radius: 62.4375rem; background: var(--rubis); color: #fff; font-weight: 700; font-size: .8125rem; }
-  .prix-promo[hidden] { display: none; }
-  .prix ul { margin-top: 1.375rem; padding-top: 1.125rem; border-top: 1px solid #ddd0c4; display: grid; gap: 0.75rem; }
-  .prix li { display: grid; grid-template-columns: 1.125rem 1fr; gap: 0.625rem; font-size: .9375rem; line-height: 1.45; }
-  .prix li svg { width: 1.125rem; height: 1.125rem; margin-top: 2px; color: var(--rubis); }
-  .prix-appel { display: block; margin-top: 1.5rem; padding: 1.0625rem; border-radius: 62.4375rem; background: var(--rubis); color: #fff; text-align: center; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 0.875rem 1.625rem -1rem rgba(200, 36, 63, .95); transition: background .2s; }
+  .prix-bas { margin-top: auto; padding-top: 1.5rem; }
+  .prix-appel { display: block; padding: 1.0625rem; border-radius: 62.4375rem; background: var(--rubis); color: #fff; text-align: center; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 0.875rem 1.625rem -1rem rgba(200, 36, 63, .95); transition: background .2s; }
   .prix-appel:hover { background: var(--rubis-2); }
   .prix-appel:focus-visible { outline-color: var(--encre); }
   .essai { margin-top: 0.875rem; text-align: center; font-size: .875rem; }
@@ -232,10 +242,11 @@
     .defile-bas { display: none; }
 
     .offres { max-width: 65rem; margin-top: 7.5rem; padding: 0 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; align-items: stretch; }
-    .skool, .prix { padding: 2.375rem 2.25rem 2.125rem; }
-    .skool h2 { font-size: 3rem; }
-    .skool-texte { font-size: 1.0625rem; max-width: 30ch; }
-    .sk-chiffres b { font-size: 1.9rem; }
+    .skool, .prix { padding: 2.5rem 2.375rem 2.25rem; }
+    .skool h2, .prix-nom { font-size: 2.75rem; }
+    .skool-texte { font-size: 1.0625rem; max-width: 34ch; }
+    .sk-liste li, .prix li { font-size: 1.03rem; }
+    .sk-chiffres b { font-size: 1.75rem; }
     .pied { margin-top: 5.625rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -363,8 +374,15 @@
 
   <div class="offres">
     <section class="skool" id="skool" aria-labelledby="t-skool">
+      <p class="carte-etiquette">La communauté Skool</p>
       <h2 id="t-skool">AI Cash Factory</h2>
-      <p class="skool-texte">Ma communauté sur Skool, pour apprendre à faire comme moi.</p>
+      <p class="skool-texte">C'est là qu'on apprend tout&nbsp;: de la première vidéo IA jusqu'aux revenus, pour faire comme moi.</p>
+      <ul class="sk-liste">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg><span>Créer des images et des vidéos IA qui accrochent</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg><span>Apprendre à monétiser ton compte TikTok, étape par étape</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg><span>Des prompts prêts à copier-coller</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg><span>L'entraide des membres et les retours du créateur</span></li>
+      </ul>
       <div class="sk-bas">
       <div class="sk-chiffres">
         <div><b data-v="sk-membres">828</b>membres</div>
@@ -376,7 +394,8 @@
     </section>
 
     <section class="prix" id="prix" aria-labelledby="t-prix">
-      <h2 class="prix-nom" id="t-prix">Ton abonnement FruitRadar</h2>
+      <p class="carte-etiquette">Ton abonnement</p>
+      <h2 class="prix-nom" id="t-prix">FruitRadar</h2>
       <p class="prix-promo" data-offre="badge" hidden></p>
       <p class="prix-montant" data-offre="montant"><b>25,99&nbsp;€</b><span>par mois</span></p>
       <ul>
@@ -384,9 +403,11 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg><span>L'automatisation&nbsp;: histoire, images, clips, montage et miniature</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg><span>Les mises à jour, en un clic</span></li>
       </ul>
+      <div class="prix-bas">
       <a class="prix-appel" href="installer.html">S'abonner</a>
       <p class="essai"><a href="installer.html?choix=essai">Essayer le Radar gratuitement pendant 3 jours</a></p>
       <p class="prix-note">Sans engagement&nbsp;: tu arrêtes en ligne quand tu veux. Extension Chrome, sur ordinateur. Elle travaille avec tes comptes Claude, ChatGPT, Grok et CapCut.</p>
+      </div>
     </section>
   </div>
 
